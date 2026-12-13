@@ -1,0 +1,14 @@
+{
+  "name": "restaurantrepairfl",
+  "private": true,
+  "description": "restaurantrepairfl.com: Restaurant Repair USA, commercial ice machine sales and service and walk-in cooler preventive maintenance in South Florida.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "node scripts/check.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

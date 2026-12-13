@@ -1,0 +1,18 @@
+{
+  // The Worker name must match the Worker's name in the Cloudflare dashboard exactly.
+  "name": "restaurantrepairfl",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    // Every page is a static file in ./public. No build step.
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // The script only runs for the form endpoint; everything else is served as a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // When the form's inbox exists, add:
+  // "vars": { "LEAD_FORWARD_URL": "https://formspree.io/f/XXXXXXXX", "PUBLIC_PHONE": "(XXX) XXX-XXXX" }
+}
