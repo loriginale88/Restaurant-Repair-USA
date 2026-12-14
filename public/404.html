@@ -5,24 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Restaurant Repair USA</title>
 <meta name="robots" content="noindex">
-<link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body class="simple">
-<div class="hero">
+<header class="site-header">
   <div class="shell site-header__bar">
-    <a class="brand" href="/"><img class="brand__mark" src="/img/favicon.svg" alt="" width="38" height="38"><span class="brand__text"><span class="brand__name">Restaurant Repair USA</span><span class="brand__region">South Florida</span></span></a>
+    <a class="brand" href="/"><img class="brand__logo" src="/img/logo-400.webp" srcset="/img/logo-400.webp 400w, /img/logo-800.webp 800w" sizes="(max-width: 480px) 150px, 190px" width="190" height="58" alt="Restaurant Repair USA"><span class="brand__region">South Florida</span></a>
+    <nav class="site-nav" aria-label="Main"><a class="btn btn--red" data-contact="phone" href="tel:+18666277889"><span class="btn__long" data-contact-text="phone">(866) 627-7889</span><span class="btn__short">Call</span></a></nav>
   </div>
-  <main class="shell simple__body">
-    <p class="eyebrow">404</p>
+</header>
+<main class="simple__main steel">
+  <div class="shell simple__body">
+    <p class="kicker">404</p>
     <h1>Page not found</h1>
-    <p>That page doesn't exist. You can find ice machine sales and service, walk-in cooler maintenance and the service request form on the home page.</p>
+    <p>That page doesn't exist. Ice machine sales and service, walk-in cooler maintenance and our contact details are on the home page.</p>
     <div class="hero__actions">
-      <a class="btn btn--signal" href="/">Go to the home page</a>
-      <a class="btn btn--ghost" href="/#request-service">Request service</a>
+      <a class="btn btn--red" href="/">Go to the home page</a>
+      <a class="btn btn--outline" data-contact="phone" href="tel:+18666277889">Call<span data-contact-text="phone">(866) 627-7889</span></a>
     </div>
-  </main>
-</div>
+  </div>
+</main>
 </body>
 </html>

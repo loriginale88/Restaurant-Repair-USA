@@ -4,14 +4,15 @@ Restaurant Repair USA: ice machine, walk-in cooler & commercial refrigeration re
 
 The site starts as one landing page for **commercial ice machine sales and service** and **walk-in cooler and freezer preventive maintenance**, built for restaurants, bakeries, hotels and country clubs in **Broward, Palm Beach and Martin counties**.
 
-For now, customers reach the business by **phone and email**: Call buttons and pre-filled "Email a service request" links. There is no web form on the page.
+For now, customers reach the business by **phone and email**, (866) 627-7889 and Support@RestaurantRepairUSA.com: Call buttons and pre-filled "Email a service request" links. There is no web form on the page. The design follows the Restaurant Repair USA brand kit (logo, PMS 287 blue, PMS 186 red, PMS 429 silver, brushed steel); see `brand/README.md`.
 
 ## Stack
 
 - **Cloudflare Workers with static assets.** Every page is a static HTML file in `public/`. There is no build step.
 - **`site.json`** is the one source for the phone number, email and service counties. `npm run sync` writes them into every page (`data-contact`, `data-contact-text` and `data-area` markers) and into the `LocalBusiness` JSON-LD (`telephone`, `email`, `areaServed`).
 - **`worker/index.js`** runs only for `/api/*` (`assets.run_worker_first` in `wrangler.jsonc`). It's for the web form, which isn't on the page right now: it validates a request and forwards it to `LEAD_FORWARD_URL`. To bring the form back, restore the form section of `public/index.html` from commit `5c984eb` and set `LEAD_FORWARD_URL`.
-- **One stylesheet** (`public/css/site.css`) and **one self-hosted font** (Archivo, variable weight, latin subset, 35 KB, OFL licence in `public/fonts/OFL.txt`). There are no third-party scripts, trackers or CDNs.
+- **One stylesheet** (`public/css/site.css`) and **one self-hosted font family** (Archivo, upright and italic variable files, latin subset, about 35 KB each, OFL licence in `public/fonts/OFL.txt`). There are no third-party scripts, trackers or CDNs.
+- **`brand/`** holds the cut-out logo, emblem and PM tag that `public/img/` is made from, plus the brand colours. It isn't deployed.
 - **`public/_headers`** sets security headers and long caching for the font.
 
 ## Cloudflare setup (Workers & Pages → Create → Import a repository)
@@ -47,14 +48,13 @@ Set these in `wrangler.jsonc` under `"vars"`, which takes priority on every depl
 
 ## Go-live checklist
 
-The home page is `noindex` until these are done:
-
-1. **Phone and email.** Put them in `site.json`, run `npm run sync`, and test the Call and Email buttons on a phone.
+1. **Phone and email.** Done: (866) 627-7889 and Support@RestaurantRepairUSA.com, set in `site.json`.
 2. **Service area.** Done: Broward, Palm Beach and Martin counties.
-3. **Address.** There is no street address on the site. `areaServed` lists the counties, which is right for a business that goes to its customers. If customers can visit a location, add its address to the JSON-LD and footer.
-4. **Remove** `<meta name="robots" content="noindex, follow">` from `public/index.html`. `npm run check` refuses an indexable page without a phone and email.
+3. **Indexing.** The home page is indexable (no `noindex`), and `npm run check` keeps it that way only while the phone and email are valid.
+4. **Address.** There is no street address on the site. `areaServed` lists the counties, which is right for a business that goes to its customers. If customers can visit a location, add its address to the JSON-LD and footer.
 5. **Google Business Profile.** Use exactly the same name, phone and service area as the site.
 6. **Google Search Console.** Verify the domain and submit `https://restaurantrepairfl.com/sitemap.xml`.
+7. **RestaurantRepairUSA.com** is linked in the footer and listed as `sameAs` in the business data. Make sure that site is live.
 
 ## Checks
 

@@ -4,9 +4,10 @@
 // Markers in the HTML:
 //   <a data-contact="phone" href="…">              href becomes tel:+1XXXXXXXXXX
 //   <a data-contact="email" data-subject="…" href="…">  href becomes a mailto: with that subject and a request template
-//   <span data-contact-text="phone|email">…</span>  text becomes the phone number or email address
+//   <a data-contact="website" href="…">            href becomes the main company website
+//   <span data-contact-text="phone|email|website">…</span>  text becomes the phone number, email or website label
 //   <span data-area="counties">…</span>             text becomes "Broward, Palm Beach and Martin counties"
-//   LocalBusiness JSON-LD                           telephone, email and areaServed (also areaServed on Service nodes)
+//   LocalBusiness JSON-LD                           telephone, email, sameAs (website) and areaServed (also on Service nodes)
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,9 +62,12 @@ export function syncHtml(html, site) {
   const phone = phoneParts(site.phone);
   const email = emailOk(site.email) ? site.email.trim() : '';
 
-  let out = html.replace(/<a\b[^>]*\bdata-contact="(phone|email)"[^>]*>/g, (tag, kind) => {
+  const website = /^https:\/\/[^\s"]+$/.test(site.website || '') ? site.website : '';
+
+  let out = html.replace(/<a\b[^>]*\bdata-contact="(phone|email|website)"[^>]*>/g, (tag, kind) => {
     let href;
     if (kind === 'phone') href = phone ? `tel:${phone.tel}` : '#contact-not-set';
+    else if (kind === 'website') href = website || '#contact-not-set';
     else {
       const subject = (tag.match(/\bdata-subject="([^"]*)"/) || [])[1] || 'Service request';
       href = email
@@ -73,8 +77,10 @@ export function syncHtml(html, site) {
     return tag.replace(/\shref="[^"]*"/, ` href="${href}"`);
   });
 
-  out = out.replace(/(<span\b[^>]*\bdata-contact-text="(phone|email)"[^>]*>)[\s\S]*?(<\/span>)/g, (m, open, kind, close) => {
-    const text = kind === 'phone' ? (phone ? phone.display : 'Phone not set') : (email || 'Email not set');
+  out = out.replace(/(<span\b[^>]*\bdata-contact-text="(phone|email|website)"[^>]*>)[\s\S]*?(<\/span>)/g, (m, open, kind, close) => {
+    const text = kind === 'phone' ? (phone ? phone.display : 'Phone not set')
+      : kind === 'email' ? (email || 'Email not set')
+      : (site.websiteLabel || website || 'Website not set');
     return open + esc(text) + close;
   });
 
@@ -88,6 +94,7 @@ export function syncHtml(html, site) {
       if (node['@type'] === 'LocalBusiness') {
         if (phone) node.telephone = phone.schema; else delete node.telephone;
         if (email) node.email = email; else delete node.email;
+        if (website) node.sameAs = [website]; else delete node.sameAs;
       }
       if ('areaServed' in node) node.areaServed = area;
     }

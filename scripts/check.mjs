@@ -72,9 +72,14 @@ for (const file of htmlFiles(root)) {
     }
   }
 
-  for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-    const target = localTarget(m[1]);
-    if (target && !existsSync(target)) fails.push(`${page}: ${m[1]} doesn't exist in ./public`);
+  const refs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  for (const m of html.matchAll(/\s(?:srcset|imagesrcset)="([^"]+)"/g)) refs.push(...m[1].split(',').map((c) => c.trim().split(/\s+/)[0]));
+  for (const ref of refs) {
+    const target = localTarget(ref);
+    if (target && !existsSync(target)) fails.push(`${page}: ${ref} doesn't exist in ./public`);
+  }
+  for (const m of html.matchAll(/content="https:\/\/restaurantrepairfl\.com(\/img\/[^"]+)"/g)) {
+    if (!existsSync(join(root, m[1]))) fails.push(`${page}: ${m[1]} (og/meta image) doesn't exist in ./public`);
   }
 
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {

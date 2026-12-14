@@ -1,9 +1,15 @@
 {
-  "_comment": "One source for the business contact details and service area. Edit here, run `npm run sync`, commit. The sync rewrites every element marked data-contact, data-contact-text or data-area in ./public, plus the LocalBusiness JSON-LD. `npm run check` fails if a page is out of sync.",
+  "_comment": "One source for the business contact details, main website and service area. Edit here, run `npm run sync`, commit. The sync rewrites every element marked data-contact, data-contact-text or data-area in ./public, plus the LocalBusiness JSON-LD. `npm run check` fails if a page is out of sync.",
   "name": "Restaurant Repair USA",
   "url": "https://restaurantrepairfl.com/",
-  "phone": "",
-  "email": "",
-  "counties": ["Broward", "Palm Beach", "Martin"],
+  "phone": "(866) 627-7889",
+  "email": "Support@RestaurantRepairUSA.com",
+  "website": "https://restaurantrepairusa.com/",
+  "websiteLabel": "RestaurantRepairUSA.com",
+  "counties": [
+    "Broward",
+    "Palm Beach",
+    "Martin"
+  ],
   "state": "Florida"
 }

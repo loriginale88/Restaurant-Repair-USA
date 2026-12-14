@@ -137,12 +137,10 @@ function page(env, status, title, lines, { back = false } = {}) {
   const digits = phone.replace(/[^\d+]/g, '');
   const tel = /^\d{10}$/.test(digits) ? `+1${digits}` : digits;
   const items = lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
-  const call = phone
-    ? `<p>You can also call us at <a href="tel:${escapeHtml(tel)}" style="color:#9fd6f2">${escapeHtml(phone)}</a>.</p>`
-    : '';
   const backLink = back
-    ? '<a class="btn btn--signal" href="/#request-service" onclick="if(history.length>1){history.back();return false}">Back to the form</a>'
-    : '<a class="btn btn--signal" href="/">Back to the home page</a>';
+    ? '<a class="btn btn--red" href="/#request-service" onclick="if(history.length>1){history.back();return false}">Back</a>'
+    : '<a class="btn btn--red" href="/">Back to the home page</a>';
+  const callBtn = phone ? `<a class="btn btn--outline" href="tel:${escapeHtml(tel)}">Call ${escapeHtml(phone)}</a>` : '';
 
   const html = `<!doctype html>
 <html lang="en-US">
@@ -152,21 +150,18 @@ function page(env, status, title, lines, { back = false } = {}) {
 <title>${escapeHtml(title)} | Restaurant Repair USA</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/css/site.css">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
 </head>
 <body class="simple">
-<div class="hero">
-  <div class="shell site-header__bar">
-    <a class="brand" href="/"><img class="brand__mark" src="/img/favicon.svg" alt="" width="38" height="38"><span class="brand__text"><span class="brand__name">Restaurant Repair USA</span><span class="brand__region">South Florida</span></span></a>
-  </div>
-  <main class="shell simple__body">
-    <p class="eyebrow">Service request</p>
+<header class="site-header"><div class="shell site-header__bar"><a class="brand" href="/"><img class="brand__logo" src="/img/logo-400.webp" width="190" height="58" alt="Restaurant Repair USA"></a></div></header>
+<main class="simple__main steel">
+  <div class="shell simple__body">
+    <p class="kicker">Service request</p>
     <h1>${escapeHtml(title)}</h1>
     <ul>${items}</ul>
-    ${call}
-    <div class="hero__actions">${backLink}</div>
-  </main>
-</div>
+    <div class="hero__actions">${backLink}${callBtn}</div>
+  </div>
+</main>
 </body>
 </html>`;
 
