@@ -1,0 +1,9 @@
+{
+  "_comment": "One source for the business contact details and service area. Edit here, run `npm run sync`, commit. The sync rewrites every element marked data-contact, data-contact-text or data-area in ./public, plus the LocalBusiness JSON-LD. `npm run check` fails if a page is out of sync.",
+  "name": "Restaurant Repair USA",
+  "url": "https://restaurantrepairfl.com/",
+  "phone": "",
+  "email": "",
+  "counties": ["Broward", "Palm Beach", "Martin"],
+  "state": "Florida"
+}

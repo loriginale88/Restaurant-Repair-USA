@@ -2,6 +2,11 @@
 
 Restaurant Repair USA's South Florida site. The business sells and services commercial ice machines, blast freezers, gelato equipment, wine coolers, walk-in coolers and freezers, and commercial coolers and freezers, and also repairs kitchen exhaust hoods. Customers are restaurants, bakeries, hotels and country clubs.
 
+## Confirmed facts
+- Name: Restaurant Repair USA. Domain: restaurantrepairfl.com.
+- Service area: Broward, Palm Beach and Martin counties, Florida.
+- Contact: phone and email for now, with no web form. Both live in `site.json`; never type them into a page by hand. Run `npm run sync`.
+
 ## Facts and claims
 - Use only business facts the owner has confirmed. Never invent a phone number, address, license number, years in business, review, client name, price or response time.
 - Don't write "authorized", "certified", "licensed", "insured", "24/7", "same-day" or "guaranteed" unless the owner has confirmed it. Name brands only when the owner has confirmed the business services them.

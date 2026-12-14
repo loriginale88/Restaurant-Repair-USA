@@ -2,12 +2,15 @@
 
 Restaurant Repair USA: ice machine, walk-in cooler & commercial refrigeration repair in South Florida. Blast freezers, gelato equipment, wine coolers & hoods.
 
-The site starts as one landing page for **commercial ice machine sales and service** and **walk-in cooler and freezer preventive maintenance**, built for restaurants, bakeries, hotels and country clubs.
+The site starts as one landing page for **commercial ice machine sales and service** and **walk-in cooler and freezer preventive maintenance**, built for restaurants, bakeries, hotels and country clubs in **Broward, Palm Beach and Martin counties**.
+
+For now, customers reach the business by **phone and email**: Call buttons and pre-filled "Email a service request" links. There is no web form on the page.
 
 ## Stack
 
 - **Cloudflare Workers with static assets.** Every page is a static HTML file in `public/`. There is no build step.
-- **`worker/index.js`** runs only for `/api/*` (`assets.run_worker_first` in `wrangler.jsonc`). It receives the service request form, validates it, and forwards it to `LEAD_FORWARD_URL`.
+- **`site.json`** is the one source for the phone number, email and service counties. `npm run sync` writes them into every page (`data-contact`, `data-contact-text` and `data-area` markers) and into the `LocalBusiness` JSON-LD (`telephone`, `email`, `areaServed`).
+- **`worker/index.js`** runs only for `/api/*` (`assets.run_worker_first` in `wrangler.jsonc`). It's for the web form, which isn't on the page right now: it validates a request and forwards it to `LEAD_FORWARD_URL`. To bring the form back, restore the form section of `public/index.html` from commit `5c984eb` and set `LEAD_FORWARD_URL`.
 - **One stylesheet** (`public/css/site.css`) and **one self-hosted font** (Archivo, variable weight, latin subset, 35 KB, OFL licence in `public/fonts/OFL.txt`). There are no third-party scripts, trackers or CDNs.
 - **`public/_headers`** sets security headers and long caching for the font.
 
@@ -24,7 +27,16 @@ The site starts as one landing page for **commercial ice machine sales and servi
 
 After the first deploy, open **Settings → Domains & Routes** and add the custom domains `restaurantrepairfl.com` and `www.restaurantrepairfl.com`. Then add a redirect rule that sends `www` to the bare domain. The pages' canonical URLs all point to `https://restaurantrepairfl.com/`.
 
-## Settings
+## Contact details and service area
+
+Edit `site.json`, then:
+
+```sh
+npm run sync    # writes phone, email and counties into ./public
+npm run check
+```
+
+## Worker settings (only needed if the web form comes back)
 
 Set these in `wrangler.jsonc` under `"vars"`, which takes priority on every deploy, or in the Worker's **Settings → Variables and Secrets**.
 
@@ -37,18 +49,18 @@ Set these in `wrangler.jsonc` under `"vars"`, which takes priority on every depl
 
 The home page is `noindex` until these are done:
 
-1. **Phone number.** Add it to the header, the hero, the footer and the `LocalBusiness` JSON-LD (`telephone`) in `public/index.html`, and set `PUBLIC_PHONE`.
-2. **Service area.** Confirm the counties and cities. Add them to the copy and to `areaServed` in the JSON-LD, which currently says only "South Florida".
-3. **Form delivery.** Create the inbox (for example a Formspree form that emails the office), set `LEAD_FORWARD_URL`, deploy, and send one test request.
-4. **Address.** If customers can visit, add the street address to the JSON-LD and footer. If the business only travels to customers, leave the address off and keep `areaServed`.
-5. **Remove** `<meta name="robots" content="noindex, follow">` from `public/index.html`.
+1. **Phone and email.** Put them in `site.json`, run `npm run sync`, and test the Call and Email buttons on a phone.
+2. **Service area.** Done: Broward, Palm Beach and Martin counties.
+3. **Address.** There is no street address on the site. `areaServed` lists the counties, which is right for a business that goes to its customers. If customers can visit a location, add its address to the JSON-LD and footer.
+4. **Remove** `<meta name="robots" content="noindex, follow">` from `public/index.html`. `npm run check` refuses an indexable page without a phone and email.
+5. **Google Business Profile.** Use exactly the same name, phone and service area as the site.
 6. **Google Search Console.** Verify the domain and submit `https://restaurantrepairfl.com/sitemap.xml`.
 
 ## Checks
 
 ```sh
 npm install
-npm run check   # titles ≤ 60, descriptions ≤ 160, valid JSON-LD, FAQ markup = visible FAQ, local links exist, img alt/size
+npm run check   # titles ≤ 60, descriptions ≤ 160, valid JSON-LD, FAQ markup = visible FAQ, local links exist, img alt/size, pages in sync with site.json
 npx wrangler deploy --dry-run
 npm run dev     # local preview at http://localhost:8787
 ```

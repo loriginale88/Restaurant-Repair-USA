@@ -318,7 +318,7 @@ p { margin: 0; text-wrap: pretty; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .site-footer a { color: rgba(255, 255, 255, 0.78); text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
-.site-footer__legal { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(159, 214, 242, 0.12); font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.site-footer__legal { max-width: none !important; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(159, 214, 242, 0.12); font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
 
 /* ---------- Simple pages (sent, 404, form errors) ---------- */
 .simple { min-height: 100vh; display: flex; flex-direction: column; }
@@ -340,3 +340,33 @@ p { margin: 0; text-wrap: pretty; }
   .site-nav .btn { min-height: 40px; padding: 8px 12px; font-size: 0.88rem; }
   .eyebrow { font-size: 0.7rem; letter-spacing: 0.1em; }
 }
+
+/* Header call button: full number on wider screens, "Call" on small phones */
+.btn__short { display: none; }
+@media (max-width: 480px) { .site-nav .btn__long { display: none; } .site-nav .btn__short { display: inline; } }
+.hero__note a { color: inherit; }
+.hero__note a:hover { color: #fff; }
+
+/* Service area */
+.area { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.area__county { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.area__county h3 { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.area__county p { color: var(--muted); line-height: 1.7; }
+@media (max-width: 860px) { .area { grid-template-columns: 1fr; } }
+
+/* Contact cards (call / email) */
+.contact { display: grid; gap: 16px; }
+.contact__card {
+  display: grid; gap: 8px; text-decoration: none; color: var(--text);
+  background: var(--bg); border: 2px solid transparent; border-radius: 18px; padding: clamp(22px, 3.5vw, 32px);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8); transition: border-color .15s ease, transform .15s ease;
+}
+.contact__card:hover { border-color: var(--signal); }
+@media (prefers-reduced-motion: no-preference) { .contact__card:hover { transform: translateY(-2px); } }
+.contact__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.contact__label svg { width: 18px; height: 18px; }
+.contact__value { font-weight: 720; font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.contact__value--email { font-size: clamp(1.2rem, 2.6vw, 1.7rem); overflow-wrap: anywhere; }
+.contact__note { color: var(--muted); font-size: 0.95rem; }
+.contact__more { color: rgba(255, 255, 255, 0.72); font-size: 0.97rem; margin-top: 4px; }
+.contact__more a { color: var(--ice); }

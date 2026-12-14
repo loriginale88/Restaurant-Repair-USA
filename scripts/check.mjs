@@ -2,13 +2,20 @@
 // Fails on: title over 60 or description over 160 characters, invalid JSON-LD,
 // FAQPage markup that doesn't match the visible FAQ, a local link or asset that
 // doesn't exist, an <img> without alt/width/height.
+// a page that is out of sync with site.json (run `npm run sync`), and an
+// indexable page without a real phone number and email.
 // Warns while the home page is still noindex (pre-launch).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { loadSite, syncHtml, phoneParts, emailOk } from './sync.mjs';
 
 const root = new URL('../public/', import.meta.url).pathname;
 const fails = [];
 const warns = [];
+const site = loadSite();
+const contactSet = Boolean(phoneParts(site.phone)) && emailOk(site.email);
+if (site.phone && !phoneParts(site.phone)) fails.push(`site.json: phone "${site.phone}" is not a 10-digit US number`);
+if (site.email && !emailOk(site.email)) fails.push(`site.json: email "${site.email}" doesn't look like an email address`);
 
 const decode = (s) => s
   .replace(/<[^>]+>/g, '')
@@ -36,6 +43,10 @@ for (const file of htmlFiles(root)) {
   const page = relative(root, file);
   const html = readFileSync(file, 'utf8');
 
+  if (syncHtml(html, site) !== html) fails.push(`${page}: out of sync with site.json (run npm run sync)`);
+  const indexable = !/<meta name="robots" content="noindex/.test(html);
+  if (indexable && /data-contact=/.test(html) && !contactSet) fails.push(`${page}: indexable, but site.json has no valid phone and email`);
+
   const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
   if (!title) fails.push(`${page}: no <title>`);
   else if (title.length > 60) fails.push(`${page}: title is ${title.length} characters (max 60)`);
@@ -45,7 +56,7 @@ for (const file of htmlFiles(root)) {
 
   if (page === 'index.html') {
     if (!desc) fails.push('index.html: no meta description');
-    if (/<meta name="robots" content="noindex/.test(html)) warns.push('index.html is noindex (pre-launch). Remove that tag at launch.');
+    if (!indexable) warns.push(`index.html is noindex (pre-launch).${contactSet ? ' Phone and email are set: remove the tag to launch.' : ' Set phone and email in site.json first.'}`);
     if (!/<link rel="canonical" href="https:\/\/restaurantrepairfl\.com\/">/.test(html)) fails.push('index.html: canonical is not https://restaurantrepairfl.com/');
   }
 
