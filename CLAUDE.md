@@ -1,12 +1,13 @@
 # Rules for this repo (restaurantrepairfl.com)
 
-Restaurant Repair USA's South Florida site. The business sells and services commercial ice machines, blast freezers, gelato equipment, wine coolers, walk-in coolers and freezers, and commercial coolers and freezers, and also repairs kitchen exhaust hoods. Customers are restaurants, bakeries, hotels and country clubs.
+**restaurantrepairfl.com is a redirect.** The owner made https://www.restaurantrepairusa.com the main site (the `FL-Restaurant-Repair-…` repo). `worker/index.js` answers every request with a 301 there; don't add pages or content here. `public/`, `site.json` and `brand/` are kept only as the source of the brand kit and the old landing page.
 
+Restaurant Repair USA sells and services commercial ice machines, blast freezers, gelato equipment, wine coolers, walk-in coolers and freezers, and commercial coolers and freezers, and also repairs kitchen exhaust hoods. Customers are restaurants, bakeries, hotels and country clubs.
 ## Confirmed facts
-- Name: Restaurant Repair USA. Domain: restaurantrepairfl.com.
+- Name: Restaurant Repair USA. Main domain: www.restaurantrepairusa.com; restaurantrepairfl.com redirects to it.
 - Service area: Broward, Palm Beach and Martin counties, Florida.
 - Spanish is spoken (se habla español): confirmed by the owner.
-- Contact: (866) 627-7889 and Support@RestaurantRepairUSA.com, phone and email only for now (no web form). Main website RestaurantRepairUSA.com is not live yet (bad HTTPS certificate, no www), so it is not linked. Contact details live in `site.json`; never type them into a page by hand. Run `npm run sync`.
+- Contact: (866) 627-7889 and Support@RestaurantRepairUSA.com, phone and email only for now (no web form). Contact details live in `site.json`; never type them into a page by hand. Run `npm run sync`.
 - Brand: "Restaurant Repair USA", tagline "Commercial Food & Beverage Equipment", "Sales • Parts • Service", "Keeping Your Kitchen Running." Colours and logo files are in `brand/README.md`. Don't add ® in text.
 - Services in the owner's own materials: ice machines; walk-in coolers and freezers; refrigeration and freezing; blast freezers and chillers; gelato machines; wine coolers; refrigerated showcases; combi ovens; cooking equipment; beverage systems; HVAC/R systems; preventive maintenance programs with a PM service tag on each unit; new and refurbished equipment sales; OEM and aftermarket parts; installation, repair and maintenance; HVAC/R, electrical and mechanical. The owner also named kitchen exhaust hood repair.
 

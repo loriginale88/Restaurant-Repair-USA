@@ -1,7 +1,7 @@
 {
   "name": "restaurantrepairfl",
   "private": true,
-  "description": "restaurantrepairfl.com: Restaurant Repair USA, commercial ice machine sales and service and walk-in cooler preventive maintenance in South Florida.",
+  "description": "restaurantrepairfl.com: permanent redirect to www.restaurantrepairusa.com, the main Restaurant Repair USA site.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
