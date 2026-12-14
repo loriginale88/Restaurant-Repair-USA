@@ -54,7 +54,7 @@ Set these in `wrangler.jsonc` under `"vars"`, which takes priority on every depl
 4. **Address.** There is no street address on the site. `areaServed` lists the counties, which is right for a business that goes to its customers. If customers can visit a location, add its address to the JSON-LD and footer.
 5. **Google Business Profile.** Use exactly the same name, phone and service area as the site.
 6. **Google Search Console.** Verify the domain and submit `https://restaurantrepairfl.com/sitemap.xml`.
-7. **RestaurantRepairUSA.com** is linked in the footer and listed as `sameAs` in the business data. Make sure that site is live.
+7. **RestaurantRepairUSA.com** isn't linked yet: on 14 Dec 2026 the bare domain failed its HTTPS certificate check and `www` didn't resolve. Once it serves a valid HTTPS page, set `website` in `site.json`, add the footer link back and run `npm run sync`.
 
 ## Checks
 

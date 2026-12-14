@@ -5,7 +5,7 @@ Restaurant Repair USA's South Florida site. The business sells and services comm
 ## Confirmed facts
 - Name: Restaurant Repair USA. Domain: restaurantrepairfl.com.
 - Service area: Broward, Palm Beach and Martin counties, Florida.
-- Contact: (866) 627-7889 and Support@RestaurantRepairUSA.com, phone and email only for now (no web form). Main website: RestaurantRepairUSA.com. All three live in `site.json`; never type them into a page by hand. Run `npm run sync`.
+- Contact: (866) 627-7889 and Support@RestaurantRepairUSA.com, phone and email only for now (no web form). Main website RestaurantRepairUSA.com is not live yet (bad HTTPS certificate, no www), so it is not linked. Contact details live in `site.json`; never type them into a page by hand. Run `npm run sync`.
 - Brand: "Restaurant Repair USA", tagline "Commercial Food & Beverage Equipment", "Sales • Parts • Service", "Keeping Your Kitchen Running." Colours and logo files are in `brand/README.md`. Don't add ® in text.
 - Services in the owner's own materials: ice machines; walk-in coolers and freezers; refrigeration and freezing; blast freezers and chillers; gelato machines; wine coolers; refrigerated showcases; combi ovens; cooking equipment; beverage systems; HVAC/R systems; preventive maintenance programs with a PM service tag on each unit; new and refurbished equipment sales; OEM and aftermarket parts; installation, repair and maintenance; HVAC/R, electrical and mechanical. The owner also named kitchen exhaust hood repair.
 

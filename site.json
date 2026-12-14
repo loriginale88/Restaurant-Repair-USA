@@ -1,11 +1,11 @@
 {
-  "_comment": "One source for the business contact details, main website and service area. Edit here, run `npm run sync`, commit. The sync rewrites every element marked data-contact, data-contact-text or data-area in ./public, plus the LocalBusiness JSON-LD. `npm run check` fails if a page is out of sync.",
+  "_comment": "One source for the business contact details, main website and service area. Edit here, run `npm run sync`, commit. The sync rewrites every element marked data-contact, data-contact-text or data-area in ./public, plus the LocalBusiness JSON-LD. `npm run check` fails if a page is out of sync. Leave website empty until RestaurantRepairUSA.com serves a valid HTTPS page; when set, add a data-contact=\"website\" link back to the footer.",
   "name": "Restaurant Repair USA",
   "url": "https://restaurantrepairfl.com/",
   "phone": "(866) 627-7889",
   "email": "Support@RestaurantRepairUSA.com",
-  "website": "https://restaurantrepairusa.com/",
-  "websiteLabel": "RestaurantRepairUSA.com",
+  "website": "",
+  "websiteLabel": "",
   "counties": [
     "Broward",
     "Palm Beach",
