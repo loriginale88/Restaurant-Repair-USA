@@ -7,11 +7,12 @@ Restaurant Repair USA's South Florida site. The business sells and services comm
 - Service area: Broward, Palm Beach and Martin counties, Florida.
 - Contact: (866) 627-7889 and Support@RestaurantRepairUSA.com, phone and email only for now (no web form). Main website: RestaurantRepairUSA.com. All three live in `site.json`; never type them into a page by hand. Run `npm run sync`.
 - Brand: "Restaurant Repair USA", tagline "Commercial Food & Beverage Equipment", "Sales • Parts • Service", "Keeping Your Kitchen Running." Colours and logo files are in `brand/README.md`. Don't add ® in text.
-- Services in the owner's own materials: ice machines; walk-in coolers and freezers; refrigeration and freezing; blast freezers and chillers; gelato machines; wine coolers; refrigerated showcases; RATIONAL ovens; cooking equipment; beverage systems; HVAC/R systems; preventive maintenance programs with a PM service tag on each unit; new and refurbished equipment sales; OEM and aftermarket parts; installation, repair and maintenance; HVAC/R, electrical and mechanical. The owner also named kitchen exhaust hood repair.
+- Services in the owner's own materials: ice machines; walk-in coolers and freezers; refrigeration and freezing; blast freezers and chillers; gelato machines; wine coolers; refrigerated showcases; combi ovens; cooking equipment; beverage systems; HVAC/R systems; preventive maintenance programs with a PM service tag on each unit; new and refurbished equipment sales; OEM and aftermarket parts; installation, repair and maintenance; HVAC/R, electrical and mechanical. The owner also named kitchen exhaust hood repair.
 
 ## Facts and claims
 - Use only business facts the owner has confirmed. Never invent a phone number, address, license number, years in business, review, client name, price or response time.
-- Don't write "authorized", "certified", "licensed", "insured", "24/7", "same-day" or "guaranteed" unless the owner has confirmed it. Name brands only when the owner has confirmed the business services them.
+- Don't write "authorized", "certified", "licensed", "insured", "24/7", "same-day" or "guaranteed" unless the owner has confirmed it.
+- No manufacturer names, logos or emblems anywhere on the site, in copy, images or structured data. Use generic equipment names ("combi ovens", not a brand). This is the owner's rule.
 - Hood work: say "exhaust hood repair". Don't mention grease-duct cleaning or fire-suppression work unless the owner confirms the business does them, because they are separately licensed trades.
 - Technical statements (temperatures, ratings, cleaning intervals) must be accurate and general, such as the FDA Food Code's 41°F cold-holding limit or AHRI's 90°F air / 70°F water ice machine rating conditions.
 - This repo is separate from every other project. Don't reuse names, phone numbers, addresses, service areas or copy from other sites.
